@@ -1,0 +1,82 @@
+swagger: '2.0'
+info:
+  title: 'PDF Service API'
+  description: 'API for managing PDF files'
+  version: '1.0.0'
+basePath: '/'
+tags:
+  - name: 'PDFs'
+    description: 'Operations related to PDF files'
+paths:
+  /pdfs:
+    get:
+      tags:
+        - 'PDFs'
+      summary: 'Get all PDFs'
+      responses:
+        '200':
+          description: 'List of PDFs'
+          schema:
+            type: 'array'
+            items:
+              $ref: '#/definitions/PDF'
+    post:
+      tags:
+        - 'PDFs'
+      summary: 'Upload a PDF'
+      consumes:
+        - 'multipart/form-data'
+      parameters:
+        - name: 'file'
+          in: 'formData'
+          description: 'PDF file to upload'
+          required: true
+          type: 'file'
+      responses:
+        '201':
+          description: 'PDF uploaded successfully'
+          schema:
+            $ref: '#/definitions/PDF'
+  /pdfs/{pdf_id}:
+    get:
+      tags:
+        - 'PDFs'
+      summary: 'Get a specific PDF by ID'
+      parameters:
+        - name: 'pdf_id'
+          in: 'path'
+          description: 'ID of the PDF to retrieve'
+          required: true
+          type: 'string'
+      responses:
+        '200':
+          description: 'PDF file'
+          schema:
+            type: 'file'
+        '404':
+          description: 'PDF not found'
+    delete:
+      tags:
+        - 'PDFs'
+      summary: 'Delete a specific PDF by ID'
+      parameters:
+        - name: 'pdf_id'
+          in: 'path'
+          description: 'ID of the PDF to delete'
+          required: true
+          type: 'string'
+      responses:
+        '200':
+          description: 'PDF deleted successfully'
+        '404':
+          description: 'PDF not found'
+definitions:
+  PDF:
+    type: 'object'
+    properties:
+      id:
+        type: 'string'
+      path:
+        type: 'string'
+      filename:
+        type: 'string'
